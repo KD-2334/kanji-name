@@ -3,7 +3,7 @@ window.KANJI_NAME_CONFIG = {
   // リリース時に isLive を true にして appStoreUrl にApp StoreのURLを入れるだけで全ボタンが切り替わります
   isLive: false,
   appStoreUrl: "",
-  // Googleフォーム作成後に公開URLをここへ貼り付けます
+  // Googleフォームの公開URL（英日両方のサポートページに自動反映）
   googleFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeNtfr70qzgl36lw0NxTQNDcVZ5j9xLhF1aMGSJvxhBbcRL2w/viewform",
   ctaText: {
     en: {
@@ -29,7 +29,6 @@ window.KANJI_NAME_CONFIG = {
     var lang = document.documentElement.lang === "ja" ? "ja" : "en";
     var cfg = window.KANJI_NAME_CONFIG;
 
-    // Update all CTA buttons from one place
     document.querySelectorAll("[data-cta]").forEach(function (el) {
       if (cfg.isLive && cfg.appStoreUrl) {
         el.textContent = cfg.ctaText[lang].live;
@@ -44,12 +43,10 @@ window.KANJI_NAME_CONFIG = {
       }
     });
 
-    // Update Google Form button if present
     document.querySelectorAll("[data-form-link]").forEach(function (el) {
       el.setAttribute("href", cfg.googleFormUrl);
     });
 
-    // Hero live name -> kanji rotation
     var card = document.getElementById("liveNameCard");
     if (card) {
       var latinEl = card.querySelector(".live-latin");
@@ -70,7 +67,6 @@ window.KANJI_NAME_CONFIG = {
       }, 3600);
     }
 
-    // Mobile menu toggle
     var menuToggle = document.getElementById("menuToggle");
     var mobileNav = document.getElementById("mobileNav");
     if (menuToggle && mobileNav) {
