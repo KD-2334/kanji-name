@@ -1,4 +1,4 @@
-/* Kanji Name — Washi & Vermilion Seal Design System (v3 Balanced Typography) */
+/* Kanji Name — Washi & Vermilion Seal Design System (v4 Clean Separated Card) */
 :root {
   --color-bg: #F9F7F2;
   --color-bg-alt: #EEECE7;
@@ -292,7 +292,7 @@ a:hover {
   background-color: var(--color-accent);
 }
 
-/* Hero Section — Plan 1: Clear Hero Image + Floating Washi Card Below */
+/* Hero Section — Clean Separated Washi Card (Zero Overlap) */
 .hero {
   padding: var(--space-6) 0 var(--space-8);
 }
@@ -318,13 +318,13 @@ a:hover {
 .hero-overlay {
   position: relative;
   z-index: 2;
-  max-width: 980px;
-  margin: -36px auto 0;
+  max-width: 100%;
+  margin: 24px 0 0;
   padding: 34px 40px;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  box-shadow: 0 18px 48px rgba(26, 26, 26, 0.1);
+  box-shadow: 0 12px 36px rgba(26, 26, 26, 0.06);
 }
 
 .hero-copy {
@@ -401,6 +401,10 @@ html[lang="ja"] .hero-catch {
   grid-column: 2;
   grid-row: 3 / 5;
   align-self: start;
+}
+
+.hero-copy > div:last-child .btn-cta {
+  width: 100%;
 }
 
 .live-name-card.fading {
@@ -817,12 +821,16 @@ html[lang="ja"] .faq-heading {
 /* Tablet (768px - 1023px) */
 @media (max-width: 1023px) {
   .hero-overlay {
-    margin: -24px 16px 0;
+    margin: 20px 0 0;
     padding: 28px;
   }
 
   .hero-copy {
     display: block;
+  }
+
+  .hero-copy > div:last-child .btn-cta {
+    width: auto;
   }
 
   .hero-sub {
@@ -906,6 +914,10 @@ html[lang="ja"] .faq-heading {
 
   .hero-copy {
     display: block;
+  }
+
+  .hero-copy > div:last-child .btn-cta {
+    width: auto;
   }
 
   .hero-sub {
