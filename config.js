@@ -4,7 +4,7 @@ window.KANJI_NAME_CONFIG = {
   isLive: false,
   appStoreUrl: "",
   // Googleフォーム作成後に公開URLをここへ貼り付けます
-  googleFormUrl: "GOOGLE_FORM_URL_HERE",
+  googleFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeNtfr70qzgl36lw0NxTQNDcVZ5j9xLhF1aMGSJvxhBbcRL2w/viewform",
   ctaText: {
     en: {
       prelaunch: "Coming soon on the App Store",
