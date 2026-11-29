@@ -1,10 +1,12 @@
-/* Kanji Name — Site Config (Release Switch) & Subtle Interactions */
+/* Kanji Name — Site Config (Release Switch, Contact Form & Cross-App Link) */
 window.KANJI_NAME_CONFIG = {
   // リリース時に isLive を true にして appStoreUrl にApp StoreのURLを入れるだけで全ボタンが切り替わります
   isLive: false,
   appStoreUrl: "",
   // Googleフォームの公開URL（英日両方のサポートページに自動反映）
   googleFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeNtfr70qzgl36lw0NxTQNDcVZ5j9xLhF1aMGSJvxhBbcRL2w/viewform",
+  // フッター「Takt Time Count」のリンク先（全6ページに自動反映）
+  taktTimeCountUrl: "/takt-time-count/",
   ctaText: {
     en: {
       prelaunch: "Coming soon on the App Store",
@@ -45,6 +47,10 @@ window.KANJI_NAME_CONFIG = {
 
     document.querySelectorAll("[data-form-link]").forEach(function (el) {
       el.setAttribute("href", cfg.googleFormUrl);
+    });
+
+    document.querySelectorAll('a[href="TAKT_TIME_COUNT_URL_HERE"]').forEach(function (el) {
+      el.setAttribute("href", cfg.taktTimeCountUrl);
     });
 
     var card = document.getElementById("liveNameCard");
