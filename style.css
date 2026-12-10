@@ -282,6 +282,21 @@ a:hover {
   transform: translateY(-1px);
 }
 
+/* App Store公式バッジ（リリース後） */
+.btn-cta.appstore-badge,
+.btn-cta.appstore-badge:hover {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  width: auto !important;
+}
+
+.btn-cta.appstore-badge img {
+  display: block;
+  height: 54px;
+  width: auto;
+}
+
 .btn-cta[aria-disabled="true"] {
   cursor: default;
   opacity: 0.94;
