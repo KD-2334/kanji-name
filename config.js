@@ -1,12 +1,17 @@
 /* Kanji Name — Site Config (Release Switch, Contact Form & Cross-App Link) */
 window.KANJI_NAME_CONFIG = {
   // リリース時に isLive を true にして appStoreUrl にApp StoreのURLを入れるだけで全ボタンが切り替わります
-  isLive: false,
-  appStoreUrl: "",
+  isLive: true,
+  appStoreUrl: "https://apps.apple.com/app/id6840485330",
   // Googleフォームの公開URL（英日両方のサポートページに自動反映）
   googleFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeNtfr70qzgl36lw0NxTQNDcVZ5j9xLhF1aMGSJvxhBbcRL2w/viewform",
   // フッター「Takt Time Count」のリンク先（全6ページに自動反映）
   taktTimeCountUrl: "/takt-time-count/",
+  // Apple公式「Download on the App Store」バッジ（Appleのサーバーから表示）
+  badgeUrl: {
+    en: "https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us?releaseDate=1796774400",
+    ja: "https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ja-jp?releaseDate=1796774400"
+  },
   ctaText: {
     en: {
       prelaunch: "Coming soon on the App Store",
@@ -14,7 +19,7 @@ window.KANJI_NAME_CONFIG = {
     },
     ja: {
       prelaunch: "近日公開",
-      live: "App Storeでダウンロード"
+      live: "App Storeからダウンロード"
     }
   }
 };
@@ -33,7 +38,13 @@ window.KANJI_NAME_CONFIG = {
 
     document.querySelectorAll("[data-cta]").forEach(function (el) {
       if (cfg.isLive && cfg.appStoreUrl) {
-        el.textContent = cfg.ctaText[lang].live;
+        var badge = document.createElement("img");
+        badge.src = cfg.badgeUrl[lang];
+        badge.alt = cfg.ctaText[lang].live;
+        badge.height = 54;
+        el.textContent = "";
+        el.appendChild(badge);
+        el.classList.add("appstore-badge");
         el.setAttribute("href", cfg.appStoreUrl);
         el.setAttribute("target", "_blank");
         el.setAttribute("rel", "noopener noreferrer");
