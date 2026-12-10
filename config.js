@@ -3,6 +3,8 @@ window.KANJI_NAME_CONFIG = {
   // リリース時に isLive を true にして appStoreUrl にApp StoreのURLを入れるだけで全ボタンが切り替わります
   isLive: true,
   appStoreUrl: "https://apps.apple.com/app/id6840485330",
+  // 日本語ページだけは日本のApp Store（日本語表示）を開く
+  appStoreUrlJa: "https://apps.apple.com/jp/app/id6840485330",
   // Googleフォームの公開URL（英日両方のサポートページに自動反映）
   googleFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeNtfr70qzgl36lw0NxTQNDcVZ5j9xLhF1aMGSJvxhBbcRL2w/viewform",
   // フッター「Takt Time Count」のリンク先（全6ページに自動反映）
@@ -45,7 +47,7 @@ window.KANJI_NAME_CONFIG = {
         el.textContent = "";
         el.appendChild(badge);
         el.classList.add("appstore-badge");
-        el.setAttribute("href", cfg.appStoreUrl);
+        el.setAttribute("href", (lang === "ja" && cfg.appStoreUrlJa) || cfg.appStoreUrl);
         el.setAttribute("target", "_blank");
         el.setAttribute("rel", "noopener noreferrer");
         el.removeAttribute("aria-disabled");
